@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+ctranslate2>=4.6
+tokenizers>=0.20
+fastapi>=0.110
+uvicorn>=0.29
+# lecture à voix haute (voix MMS de Meta)
+torch
+transformers>=4.40
+huggingface_hub

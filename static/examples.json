@@ -1,0 +1,182 @@
+{
+ "fr->hav": [
+  {
+   "text": "Jésus, sétant approché, leur parla ainsi: Tout pouvoir ma été donné dans le ciel et sur la terre.",
+   "ref": "MAT.28.18"
+  },
+  {
+   "text": "Et vous, leur dit-il, qui dites-vous que je suis?.",
+   "ref": "MAT.16.15"
+  },
+  {
+   "text": "Pilate, ayant assemblé les principaux sacrificateurs, les magistrats, et le peuple, leur dit:.",
+   "ref": "LUK.23.13"
+  },
+  {
+   "text": "Après lavoir lié, ils lemmenèrent, et le livrèrent à Ponce Pilate, le gouverneur.",
+   "ref": "MAT.27.2"
+  }
+ ],
+ "fr->ngc": [
+  {
+   "text": "De nous permettre, après que nous serions délivrés de la main de nos ennemis, De le servir sans crainte.",
+   "ref": "LUK.1.74"
+  },
+  {
+   "text": "Je lai amené à tes disciples, et ils nont pas pu le guérir.",
+   "ref": "MAT.17.16"
+  },
+  {
+   "text": "Lange entra chez elle, et dit: Je te salue, toi à qui une grâce a été faite; le Seigneur est avec toi.",
+   "ref": "LUK.1.28"
+  },
+  {
+   "text": "Elle descendit à laire, et fit tout ce quavait ordonné sa belle-mère.",
+   "ref": "RUT.3.6"
+  }
+ ],
+ "fr->shr": [
+  {
+   "text": "Joab envoya un messager pour faire rapport à David de tout ce qui sétait passé dans le combat.",
+   "ref": "2SA.11.18"
+  },
+  {
+   "text": "Tes vains propos feront-ils taire les gens? Te moqueras-tu, sans que personne te confonde?.",
+   "ref": "JOB.11.3"
+  },
+  {
+   "text": "Petits enfants, naimons pas en paroles et avec la langue, mais en actions et avec vérité.",
+   "ref": "1JN.3.18"
+  },
+  {
+   "text": "Que le Seigneur dirige vos cœurs vers lamour de Dieu et vers la patience de Christ!.",
+   "ref": "2TH.3.5"
+  }
+ ],
+ "fr->tap": [
+  {
+   "text": "les fils de Binnuï, six cent quarante-huit;.",
+   "ref": "NEH.7.15"
+  },
+  {
+   "text": "Allons! Descendons, et là confondons leur langage, afin quils nentendent plus la langue, les uns des autres.",
+   "ref": "GEN.11.7"
+  },
+  {
+   "text": "Et lÉternel se repentit du mal quil avait déclaré vouloir faire à son peuple.",
+   "ref": "EXO.32.14"
+  },
+  {
+   "text": "Ses fils se lèvent, et la disent heureuse; Son mari se lève, et lui donne des louanges:.",
+   "ref": "PRO.31.28"
+  }
+ ],
+ "fr->yns": [
+  {
+   "text": "et déchargez-vous sur lui de tous vos soucis, car lui-même prend soin de vous.",
+   "ref": "1PE.5.7"
+  },
+  {
+   "text": "Claude Lysias au très excellent gouverneur Félix, salut!.",
+   "ref": "ACT.23.26"
+  },
+  {
+   "text": "Partez; voici, je vous envoie comme des agneaux au milieu des loups.",
+   "ref": "LUK.10.3"
+  },
+  {
+   "text": "afin quil rachetât ceux qui étaient sous la loi, afin que nous reçussions ladoption.",
+   "ref": "GAL.4.5"
+  }
+ ],
+ "hav->fr": [
+  {
+   "text": "Oku buzinda, Yeesu ayegeera hoofu nabo, ababwira ntya: «Nahabirwe obuhashe booshi omu mpingu n'omu gulu.",
+   "ref": "MAT.28.18"
+  },
+  {
+   "text": "Ngasi lusiku lukulu lw'ePaasaka, Pilaato alikwaneene kubalikuulira omuntu muguma oli omu munyororo.",
+   "ref": "LUK.23.17"
+  },
+  {
+   "text": "guhika amango nji naajira bashombanyi baawe ndabarhiro yaawe.›.",
+   "ref": "LUK.20.43"
+  },
+  {
+   "text": "Nk'ayinjire omu budufu ahagarhi changwa buyerekeera gucha, akanababugaana bagitaramire, bagishirwe!».",
+   "ref": "LUK.12.38"
+  }
+ ],
+ "ngc->fr": [
+  {
+   "text": "Bato bakina badi elenge kona eonami ta polo e mabanga: ehole eoki bo mobalo, bamoasɔi na mongandi.",
+   "ref": "MRK.4.16"
+  },
+  {
+   "text": "Bamonangaka mbɔti ko bakɛkɛ na nde adi gupɛnɛlɛ Pilato.",
+   "ref": "MAT.27.2"
+  },
+  {
+   "text": "«Mokumi gupɛlɛnɛlɛ Pelikisi, asɔɔ ndese edongi ta dii mbi Kolode Lisiasi.",
+   "ref": "ACT.23.26"
+  },
+  {
+   "text": "modjɔ mo Bayudha banɛnɛ babakinaka ta tina e nde ko badhimeaka Yesu.",
+   "ref": "JHN.12.11"
+  }
+ ],
+ "shr->fr": [
+  {
+   "text": "Mukanye mubone ebi Nyamuzinda àkozire, muyishe mubone ebyokurhangâza ajijire kuno igulu.",
+   "ref": "PSA.46.9"
+  },
+  {
+   "text": "Kurhi mwâjira amango golusiku lukulu , olusiku lukulu lwa Nyamuzinda?.",
+   "ref": "HOS.9.5"
+  },
+  {
+   "text": "Nêci, abashimha engeso zomubiri, bya mubiri bashwîra, nabashimba omûka, bya mûka bashwîra.",
+   "ref": "ROM.8.5"
+  },
+  {
+   "text": "«Nie Nyamubâho, Nyamuzinda wâwe, nie nakurhenzagya omu cihugo ce Mîsiri, omu nyumpa wali mujà.",
+   "ref": "DEU.5.6"
+  }
+ ],
+ "tap->fr": [
+  {
+   "text": "Twebo twa mu kanua ka muntu, buziba buzikile, kasulo ka mulangue, menda a kaezi aliaenda.",
+   "ref": "PRO.18.4"
+  },
+  {
+   "text": "ni Danieli, ni Ginetoni, ni Baruku.",
+   "ref": "NEH.10.6"
+  },
+  {
+   "text": "Waabuulile makota a mbuzi ni tupwata ni mikooko ikota ni mpanga .",
+   "ref": "GEN.32.14"
+  },
+  {
+   "text": "Ale tukooke tuye tuvulunghanie nandilo yabo, evi tekuti bonvwane.",
+   "ref": "GEN.11.7"
+  }
+ ],
+ "yns->fr": [
+  {
+   "text": "Mpal kàwem Ɛlɔdi ndaa ayi, nde kàtɛɛnà naa: « Ywan akwà kàtsül mɛ un'tswe, kan'wiyà! ».",
+   "ref": "MRK.6.16"
+  },
+  {
+   "text": "asànaa naa kàlalɔŋ Ɛpafras. Nde wà un'baay a isal ifàkwen bi, un'syääl a lää wà Klistɔ.",
+   "ref": "COL.1.7"
+  },
+  {
+   "text": "Nde waa kàtɛn a baal aŋàkwɛkà kɔɔ naa: « Mbarà! yà uboboo pà. ».",
+   "ref": "MRK.3.3"
+  },
+  {
+   "text": "làpɛ nkyɛɛr abɛ yanswà akà nde, ntɔn nde mbuur afàlabɔŋ.",
+   "ref": "1PE.5.7"
+  }
+ ]
+}

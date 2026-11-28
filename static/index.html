@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kongo MT — Traduction</title>
+<link rel="icon" href="/static/logo.webp">
+<style>
+  :root {
+    --indaba: #0087ac;
+    --indaba-dark: #006a88;
+    --indaba-soft: #e6f4f8;
+    --sky: #00a3dd;
+    --yellow: #f7d618;
+    --red: #ce1021;
+    --gray: #6c6c6c;
+    --ink: #1f2328;
+    --muted: #5f6368;
+    --line: #dadce0;
+    --bg: #f6f8f9;
+    --pane: #f1f6f8;
+    --ok: #188038;
+    --radius: 14px;
+    --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.45; }
+  button { font: inherit; cursor: pointer; }
+
+  .flagbar { height: 5px; background: linear-gradient(100deg, var(--sky) 0 60%, var(--yellow) 60% 63.5%,
+             var(--red) 63.5% 80%, var(--yellow) 80% 83.5%, var(--sky) 83.5%); }
+
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  .head { max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 18px; }
+  .head img { height: 46px; width: auto; display: block; }
+  .brand { display: flex; align-items: baseline; gap: 8px; padding-left: 18px; border-left: 1px solid var(--line); }
+  .brand b { font-size: 22px; color: var(--indaba); letter-spacing: -.2px; }
+  .brand span { font-size: 22px; color: var(--gray); }
+  .status { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);
+            border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: #fff; white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #bbb; }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 0 3px #1880381f; }
+  .dot.err { background: var(--red); }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 22px 20px 40px; }
+  .intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 20px; margin: 4px 2px 16px; }
+  .intro h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.3px; }
+  .intro h1 em { font-style: normal; color: var(--indaba); }
+  .intro p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .banner { display: none; margin-bottom: 14px; padding: 12px 16px; border-radius: 10px; background: #fdecea;
+            color: #8a1c13; border: 1px solid #f5c2bd; font-size: 14px; }
+
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+          box-shadow: 0 1px 2px #3c40430d, 0 2px 8px #3c40430a; overflow: hidden; }
+  .langbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs.fade { mask-image: linear-gradient(90deg, #000 82%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  .tabs.fade.end { mask-image: linear-gradient(270deg, #000 82%, transparent); -webkit-mask-image: linear-gradient(270deg, #000 82%, transparent); }
+  .tab { border: 0; background: none; padding: 14px 16px 12px; font-size: 14.5px; font-weight: 600; color: var(--muted);
+         border-bottom: 3px solid transparent; white-space: nowrap; transition: color .15s, background .15s; }
+  .tab:hover { background: #f5f7f8; color: var(--ink); }
+  .tab.on { color: var(--indaba); border-bottom-color: var(--indaba); }
+  .tab small { display: block; font-weight: 400; font-size: 11.5px; color: #8a8f94; margin-top: 1px; }
+  .tab.on small { color: #4d9db5; }
+  .swapwrap { display: flex; align-items: center; padding: 0 6px; }
+  .swap { width: 40px; height: 40px; border-radius: 50%; border: 0; background: none; color: var(--gray);
+          display: grid; place-items: center; transition: background .15s, transform .25s; }
+  .swap:hover { background: var(--indaba-soft); color: var(--indaba); }
+  .swap.spin { transform: rotate(180deg); }
+
+  .panes { display: grid; grid-template-columns: 1fr 1fr; min-height: 260px; }
+  .pane { position: relative; display: flex; flex-direction: column; }
+  .pane.out { background: var(--pane); border-left: 1px solid var(--line); }
+  textarea, .output { flex: 1; width: 100%; border: 0; outline: 0; resize: none; background: transparent;
+                      font: 400 23px/1.45 var(--font); color: var(--ink); padding: 20px 56px 12px 22px; min-height: 200px; }
+  textarea::placeholder { color: #80868b; }
+  .output { white-space: pre-wrap; word-wrap: break-word; padding-right: 22px; }
+  .output.ph { color: #80868b; }
+  .output.err { color: var(--red); font-size: 16px; }
+  .clear { position: absolute; top: 14px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0;
+           background: none; color: var(--muted); display: none; place-items: center; }
+  .clear:hover { background: #eef1f3; }
+  .foot { display: flex; align-items: center; gap: 10px; padding: 8px 14px 12px 22px; color: var(--muted); font-size: 13px; min-height: 52px; }
+  .foot .grow { flex: 1; }
+  .btn { border: 0; border-radius: 999px; padding: 9px 20px; background: var(--indaba); color: #fff; font-weight: 600;
+         font-size: 14px; transition: background .15s, box-shadow .15s; }
+  .btn:hover { background: var(--indaba-dark); box-shadow: 0 1px 3px #0087ac55; }
+  .btn:disabled { background: #a9cfdb; cursor: default; box-shadow: none; }
+  .kbd { font-size: 12px; color: #8a8f94; }
+  .icon { width: 38px; height: 38px; border-radius: 50%; border: 0; background: none; color: var(--muted);
+          display: grid; place-items: center; }
+  .icon:hover { background: #e3ecef; color: var(--ink); }
+  .icon:disabled { opacity: .35; cursor: default; background: none; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; }
+  .icon.spk[hidden] { display: none; }
+  .icon.spk.busy { animation: pulse 1s ease-in-out infinite; }
+  .icon.spk.on { background: var(--indaba-soft); color: var(--indaba); }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .voice { font-size: 12px; color: #8a8f94; }
+  .progress { position: absolute; top: 0; left: 0; right: 0; height: 3px; overflow: hidden; opacity: 0; transition: opacity .2s; }
+  .progress.on { opacity: 1; }
+  .progress::before { content: ""; position: absolute; height: 100%; width: 35%; left: -35%;
+                      background: linear-gradient(90deg, var(--sky), var(--indaba), var(--yellow), var(--red));
+                      animation: slide 1.1s ease-in-out infinite; }
+  @keyframes slide { to { left: 100%; } }
+
+  .section { margin-top: 26px; }
+  .section h2 { font-size: 15px; font-weight: 600; color: var(--gray); margin: 0 0 10px 2px; text-transform: uppercase; letter-spacing: .6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 14px;
+          color: var(--ink); max-width: 100%; text-align: left; transition: border-color .15s, background .15s; }
+  .chip:hover { border-color: var(--indaba); background: var(--indaba-soft); }
+  .chip i { font-style: normal; color: #8a8f94; font-size: 12px; margin-left: 6px; }
+
+  .langs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .lang { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; position: relative;
+          overflow: hidden; cursor: pointer; transition: border-color .15s, transform .15s; text-align: left; }
+  .lang:hover { border-color: var(--indaba); transform: translateY(-1px); }
+  .lang::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, var(--indaba)); }
+  .lang b { display: block; font-size: 16px; }
+  .lang .code { font: 600 11px/1 ui-monospace, Consolas, monospace; color: var(--indaba); background: var(--indaba-soft);
+                border-radius: 4px; padding: 3px 5px; float: right; }
+  .lang span { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .lang .score { margin-top: 10px; font-size: 12px; color: #8a8f94; }
+
+  .about { margin-top: 26px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 14px; color: #3c4043; }
+  .box h3 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+  .box p { margin: 6px 0; }
+  .stats { display: flex; gap: 22px; margin-top: 10px; }
+  .stat b { display: block; font-size: 24px; color: var(--indaba); }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .warn { border-left: 4px solid var(--yellow); }
+
+  footer { text-align: center; color: #80868b; font-size: 12.5px; padding: 8px 20px 26px; }
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); background: #323232; color: #fff;
+           padding: 10px 18px; border-radius: 8px; font-size: 14px; opacity: 0; transition: all .2s; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    .langs { grid-template-columns: repeat(2, 1fr); }
+    .about { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .head { padding: 8px 16px; gap: 12px; }
+    .head img { height: 36px; }
+    .brand { padding-left: 12px; } .brand b, .brand span { font-size: 18px; }
+    .status .txt { display: none; }
+    main { padding: 16px 16px 30px; }
+    .langbar { grid-template-columns: 1fr; }
+    .swapwrap { justify-content: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .swap { transform: rotate(90deg); } .swap.spin { transform: rotate(270deg); }
+    .panes { grid-template-columns: 1fr; }
+    .pane.out { border-left: 0; border-top: 1px solid var(--line); }
+    textarea, .output { font-size: 19px; min-height: 150px; }
+    .kbd { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="flagbar"></div>
+<header>
+  <div class="head">
+    <img src="/static/logo.webp" alt="Deep Learning IndabaX RD Congo">
+    <div class="brand"><b>Kongo MT</b><span>Traduction</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Français <em>⇄</em> cinq langues congolaises</h1>
+    <p>Un seul modèle de traduction pour dix directions, entraîné pour le Kongo MT Challenge.</p>
+  </div>
+  <div class="banner" id="banner"></div>
+
+  <div class="card">
+    <div class="langbar">
+      <div class="tabs" id="srcTabs" role="tablist" aria-label="Langue source"></div>
+      <div class="swapwrap"><button class="swap" id="swap" title="Inverser les langues" aria-label="Inverser les langues">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>
+      </button></div>
+      <div class="tabs" id="tgtTabs" role="tablist" aria-label="Langue cible"></div>
+    </div>
+    <div class="panes">
+      <div class="pane">
+        <textarea id="input" placeholder="Saisissez du texte" spellcheck="false" aria-label="Texte à traduire"></textarea>
+        <button class="clear" id="clear" title="Effacer" aria-label="Effacer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+        <div class="foot">
+          <button class="icon spk" id="spkIn" title="Écouter" aria-label="Écouter le texte source" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+          <span id="count">0 / 3000</span><span class="grow"></span>
+          <span class="kbd">Ctrl + Entrée</span>
+          <button class="btn" id="go">Traduire</button>
+        </div>
+      </div>
+      <div class="pane out">
+        <div class="progress" id="progress"></div>
+        <div class="output ph" id="output" aria-live="polite">Traduction</div>
+        <div class="foot">
+          <button class="icon spk" id="spkOut" title="Écouter" aria-label="Écouter la traduction" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+          <span class="voice" id="voiceOut"></span>
+          <span class="badge" id="meta"></span><span class="grow"></span>
+          <button class="icon" id="copy" title="Copier la traduction" aria-label="Copier la traduction" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Essayer un exemple</h2>
+    <div class="chips" id="examples"></div>
+  </div>
+
+  <div class="section">
+    <h2>Les langues</h2>
+    <div class="langs" id="langs"></div>
+  </div>
+
+  <div class="about">
+    <div class="box">
+      <h3>Le modèle</h3>
+      <p>NLLB-200 (1,3 milliard de paramètres) affiné sur les versets bibliques alignés du challenge,
+         un seul modèle pour les dix directions. Il tourne ici <b>sur ce PC, sans internet</b>, compressé en int8.</p>
+      <div class="stats">
+        <div class="stat"><b id="sChrf">54,7</b><span>chrF++ (validation)</span></div>
+        <div class="stat"><b id="sBleu">30,2</b><span>BLEU (validation)</span></div>
+        <div class="stat"><b>10</b><span>directions</span></div>
+      </div>
+    </div>
+    <div class="box warn">
+      <h3>À savoir</h3>
+      <p>Traduction automatique apprise sur des textes bibliques : le vocabulaire moderne (santé, administration…)
+         est moins bien traduit.</p>
+      <p>À faire relire par un locuteur natif avant toute diffusion.</p>
+    </div>
+  </div>
+</main>
+<footer>Deep Learning IndabaX RD Congo 2026 · Kongo MT Challenge · Modèle dérivé de NLLB-200 (licence CC-BY-NC 4.0, usage non commercial)</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const LANGS = {
+  fr:  { native: "Français", name: "Français", region: "Langue officielle" },
+  shr: { native: "Mashi",    name: "Shi",      region: "Sud-Kivu, autour de Bukavu", c: "#00a3dd" },
+  ngc: { native: "Lingombe", name: "Ngombe",   region: "Équateur, Mongala",          c: "#0087ac" },
+  yns: { native: "Kiyansi",  name: "Yansi",    region: "Kwilu, Mai-Ndombe",          c: "#f7d618" },
+  tap: { native: "Kitaabwa", name: "Taabwa",   region: "Tanganyika, Haut-Katanga",   c: "#ce1021" },
+  hav: { native: "Kihavu",   name: "Havu",     region: "Sud-Kivu, île d'Idjwi",      c: "#6c6c6c" },
+};
+// chrF++ de validation (vers la langue / vers le français), modèle v2
+const SCORES = { shr: [44.5, 57.9], ngc: [45.0, 68.7], yns: [55.0, 67.2], tap: [50.6, 54.4], hav: [53.6, 74.2] };
+const ORDER = ["fr", "shr", "ngc", "yns", "tap", "hav"];
+const $ = id => document.getElementById(id);
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+let src = store.get("kmt.src") || "fr", tgt = store.get("kmt.tgt") || "shr";
+if (!LANGS[src] || !LANGS[tgt] || (src === "fr") === (tgt === "fr")) { src = "fr"; tgt = "shr"; }
+let lastLocal = src !== "fr" ? src : tgt;
+let examples = {}, ready = false, seq = 0, timer = null, maxChars = 3000;
+let serverVoices = {}, playing = null;
+
+function setPair(s, t) {
+  src = s; tgt = t; lastLocal = s !== "fr" ? s : t;
+  store.set("kmt.src", src); store.set("kmt.tgt", tgt);
+  stopSpeaking(); renderTabs(); renderExamples(); updateSpeakers();
+}
+
+// ---------- Lecture à voix haute ----------
+function browserFrVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const v = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang));
+  return v.find(x => /Denise|Julie|Hortense|Google/i.test(x.name)) || v[0] || null;
+}
+function voiceLabel(lang) {
+  if (lang === "fr") return browserFrVoice() || serverVoices.fr ? "Voix française" : null;
+  return serverVoices[lang] || null;
+}
+function updateSpeakers() {
+  const out = $("output"), hasOut = !out.classList.contains("ph") && !out.classList.contains("err") && out.textContent.trim();
+  const li = voiceLabel(src), lo = voiceLabel(tgt);
+  $("spkIn").hidden = !li || !$("input").value.trim();
+  $("spkIn").title = li ? `Écouter · ${li}` : "";
+  $("spkOut").hidden = !lo || !hasOut;
+  $("spkOut").title = lo ? `Écouter · ${lo}` : "";
+  $("voiceOut").textContent = lo && hasOut && /approximative/.test(lo) ? lo.replace("Voix ", "voix ") : "";
+}
+function stopSpeaking() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (playing && playing.audio) { playing.audio.pause(); URL.revokeObjectURL(playing.audio.src); }
+  if (playing) playing.btn.classList.remove("on", "busy");
+  playing = null;
+}
+async function speak(text, lang, btn) {
+  if (playing && playing.btn === btn) { stopSpeaking(); return; }
+  stopSpeaking();
+  if (!text.trim()) return;
+  const me = playing = { btn };
+  const v = lang === "fr" ? browserFrVoice() : null;
+  if (v) {   // français : voix du navigateur (installée dans Windows, hors ligne)
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = v; u.lang = v.lang; u.rate = 0.95;
+    u.onend = u.onerror = () => { if (playing === me) stopSpeaking(); };
+    btn.classList.add("on"); speechSynthesis.speak(u);
+    return;
+  }
+  btn.classList.add("busy");
+  try {
+    const r = await fetch("/api/speak", { method: "POST", headers: { "Content-Type": "application/json" },
+                                          body: JSON.stringify({ text, lang }) });
+    if (!r.ok) throw new Error((await r.json()).detail || "erreur");
+    const blob = await r.blob();
+    if (playing !== me) return;
+    me.audio = new Audio(URL.createObjectURL(blob));
+    me.audio.onended = () => { if (playing === me) stopSpeaking(); };
+    btn.classList.remove("busy"); btn.classList.add("on");
+    await me.audio.play();
+  } catch (e) {
+    if (playing === me) { stopSpeaking(); toast("Lecture impossible : " + e.message); }
+  }
+}
+function pickSrc(l) { if (l === src) return; setPair(l, l === "fr" ? lastLocal : "fr"); schedule(0); }
+function pickTgt(l) { if (l === tgt) return; setPair(l === "fr" ? lastLocal : "fr", l); schedule(0); }
+
+function renderTabs() {
+  for (const [box, cur, fn] of [[$("srcTabs"), src, pickSrc], [$("tgtTabs"), tgt, pickTgt]]) {
+    box.innerHTML = "";
+    for (const l of ORDER) {
+      const b = document.createElement("button");
+      b.className = "tab" + (l === cur ? " on" : "");
+      b.setAttribute("role", "tab"); b.setAttribute("aria-selected", l === cur);
+      b.innerHTML = `${LANGS[l].native}${l !== "fr" ? `<small>${LANGS[l].name}</small>` : "<small>&nbsp;</small>"}`;
+      b.onclick = () => fn(l);
+      box.appendChild(b);
+    }
+    const on = box.querySelector(".on");
+    if (on) box.scrollLeft = Math.max(0, on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2);
+    updateFade(box);
+  }
+}
+function updateFade(box) {
+  const over = box.scrollWidth > box.clientWidth + 2;
+  box.classList.toggle("fade", over);
+  box.classList.toggle("end", over && box.scrollLeft + box.clientWidth >= box.scrollWidth - 2);
+}
+for (const id of ["srcTabs", "tgtTabs"]) $(id).addEventListener("scroll", e => updateFade(e.target));
+window.addEventListener("resize", () => { updateFade($("srcTabs")); updateFade($("tgtTabs")); });
+
+function renderExamples() {
+  const box = $("examples"); box.innerHTML = "";
+  for (const e of (examples[`${src}->${tgt}`] || [])) {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.innerHTML = `${escapeHtml(e.text)}<i>${e.ref}</i>`;
+    b.onclick = () => { $("input").value = e.text; onInput(); schedule(0); };
+    box.appendChild(b);
+  }
+  if (!box.children.length) box.innerHTML = '<span style="color:#80868b;font-size:14px">Aucun exemple pour cette direction.</span>';
+}
+
+function renderLangs() {
+  const box = $("langs");
+  for (const l of ORDER.slice(1)) {
+    const L = LANGS[l], s = SCORES[l];
+    const b = document.createElement("button");
+    b.className = "lang"; b.style.setProperty("--c", L.c);
+    b.innerHTML = `<span class="code">${l}</span><b>${L.native}</b><span>${L.name} · ${L.region}</span>
+                   <div class="score">chrF++ : ${fmt(s[0])} vers ${L.native} · ${fmt(s[1])} vers le français</div>`;
+    b.onclick = () => { setPair("fr", l); schedule(0); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    box.appendChild(b);
+  }
+}
+
+const fmt = x => x.toFixed(1).replace(".", ",");
+const escapeHtml = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function onInput() {
+  updateSpeakers();
+  const n = $("input").value.length;
+  $("count").textContent = `${n} / ${maxChars}`;
+  $("clear").style.display = n ? "grid" : "none";
+}
+function schedule(ms) {
+  clearTimeout(timer);
+  if (!$("input").value.trim()) { showOutput("", "ph"); $("meta").textContent = ""; return; }
+  timer = setTimeout(translate, ms);
+}
+function showOutput(text, cls) {
+  const o = $("output");
+  o.className = "output" + (cls ? " " + cls : "");
+  o.textContent = text || (cls === "ph" ? "Traduction" : "");
+  $("copy").disabled = !text || cls === "err" || cls === "ph";
+  if (playing && playing.btn === $("spkOut")) stopSpeaking();
+  updateSpeakers();
+}
+
+async function translate() {
+  const text = $("input").value;
+  if (!text.trim()) return;
+  if (!ready) { showOutput("Le modèle n'est pas chargé : voir le message en haut de la page.", "err"); return; }
+  const my = ++seq;
+  $("progress").classList.add("on"); $("go").disabled = true;
+  try {
+    const r = await fetch("/api/translate", { method: "POST", headers: { "Content-Type": "application/json" },
+                                              body: JSON.stringify({ text, src, tgt }) });
+    const d = await r.json();
+    if (my !== seq) return;
+    if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Erreur du serveur");
+    showOutput(d.translation, "");
+    $("meta").textContent = `${LANGS[src].native} → ${LANGS[tgt].native} · ${String(d.seconds).replace(".", ",")} s`;
+  } catch (e) {
+    if (my === seq) showOutput("Traduction impossible : " + e.message, "err");
+  } finally {
+    if (my === seq) { $("progress").classList.remove("on"); $("go").disabled = false; }
+  }
+}
+
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  setTimeout(() => t.classList.remove("on"), 1600);
+}
+
+$("input").addEventListener("input", () => { onInput(); schedule(900); });
+$("input").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); schedule(0); } });
+$("go").onclick = () => schedule(0);
+$("spkIn").onclick = () => speak($("input").value, src, $("spkIn"));
+$("spkOut").onclick = () => speak($("output").textContent, tgt, $("spkOut"));
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = updateSpeakers;
+$("clear").onclick = () => { $("input").value = ""; onInput(); schedule(0); $("input").focus(); };
+$("swap").onclick = () => {
+  const out = $("output");
+  const moved = !out.classList.contains("ph") && !out.classList.contains("err") ? out.textContent : "";
+  $("swap").classList.toggle("spin");
+  setPair(tgt, src);
+  if (moved) { $("input").value = moved; onInput(); }
+  schedule(0);
+};
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("output").textContent); toast("Traduction copiée"); }
+  catch { toast("Copie impossible"); }
+};
+
+(async function init() {
+  renderTabs(); renderLangs(); onInput();
+  try { examples = await (await fetch("/static/examples.json")).json(); } catch {}
+  renderExamples();
+  try {
+    const s = await (await fetch("/api/status")).json();
+    ready = s.ready; maxChars = s.max_chars || maxChars; serverVoices = s.voices || {}; updateSpeakers();
+    $("input").maxLength = maxChars; onInput();
+    if (!ready) { $("banner").style.display = "block"; $("banner").textContent = s.error; }
+  } catch {
+    $("banner").style.display = "block"; $("banner").textContent = "Serveur injoignable : relancer lancer.ps1.";
+  }
+  $("input").focus();
+})();
+</script>
+</body>
+</html>
